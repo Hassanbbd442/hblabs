@@ -1,65 +1,69 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import { RefreshCcw, Wrench } from "lucide-react"; // modern icons
+import Logo from "@/components/ui/Logo";
+import GlowEffect from "@/components/ui/GlowEffect";
+import AnimatedText from "@/components/ui/AnimatedText";
+import Footer from "@/components/layout/Footer";
+import { Button } from "@/components/ui/Button";
+
+export default function MaintenancePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="relative flex flex-col items-center justify-between min-h-screen overflow-hidden gradient-motion">
+      {/* Ambient Glow Layers */}
+      <GlowEffect size={420} intensity="strong" className="-top-32 -left-32" />
+      <GlowEffect size={280} color="#a020f0" className="bottom-16 right-16" />
+
+      {/* Centered Content */}
+      <div className="flex flex-col items-center justify-center flex-1 text-center px-6">
+        <Logo size={140} animated className="mb-8 fade-in" />
+
+        <AnimatedText
+          text="Welcome to HbabalduLabs"
+          animation="fade"
+          glow
+          className="text-3xl sm:text-4xl font-bold text-[var(--accent-primary)] mb-4"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        <AnimatedText
+          text="Our site is undergoing routine maintenance to upgrade your experience."
+          animation="slide"
+          delay={400}
+          glow={false}
+          className="text-base sm:text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed mb-6"
+        />
+
+        {/* Maintenance Icon */}
+        <div className="flex items-center justify-center mb-6 animate-pulse">
+          <Wrench size={100} className="text-[var(--accent-secondary)] drop-shadow-lg" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+
+        <AnimatedText
+          text="We’ll be back soon — stronger, faster, smarter."
+          animation="typewriter"
+          glow
+          loop
+          className="text-sm sm:text-base text-[var(--accent-secondary)] mb-10"
+        />
+
+        {/* Refined Refresh Button */}
+        <Button
+          variant="outline"
+          size="lg"
+          className="group relative flex items-center gap-2 px-6 py-3 border border-[var(--accent-primary)] text-[var(--accent-primary)] rounded-full hover:border-[var(--accent-secondary)] hover:text-[var(--accent-secondary)] transition-all duration-300 shadow-md hover:shadow-[0_0_15px_var(--accent-secondary)]"
+          onClick={() => window.location.reload()}
+        >
+          <RefreshCcw
+            size={24}
+            className="group-hover:rotate-180 transition-transform duration-500"
+          />
+          Refresh Page
+        </Button>
+      </div>
+
+      <Footer />
+    </main>
   );
 }

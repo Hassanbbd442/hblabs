@@ -1,0 +1,134 @@
+/* ==========================================================
+   hbabalduLabs — Typography System
+   Defines font hierarchy, weights, spacing, and responsive scale
+   ========================================================== */
+
+/* Base Fonts */
+:root {
+  --font-primary: "Orbitron", sans-serif;
+  --font-secondary: "Poppins", sans-serif;
+
+  --color-text: #f8f8f8;
+  --color-accent: #00bfff;
+  --color-subtle: rgba(255, 255, 255, 0.7);
+}
+
+/* Global Reset (applied in globals.css too) */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-secondary);
+  color: var(--color-text);
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+/* -----------------------------
+   Headings
+------------------------------ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0.5em 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+/* -----------------------------
+   Paragraphs and Links
+------------------------------ */
+
+p {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  color: var(--color-subtle);
+  margin: 0.75rem 0;
+}
+
+a {
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+/* -----------------------------
+   Emphasis Elements
+------------------------------ */
+
+strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+em {
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+/* -----------------------------
+   Utility Text Classes
+------------------------------ */
+
+.text-glow {
+  text-shadow: 0 0 10px var(--color-accent);
+}
+
+.text-muted {
+  color: var(--color-subtle);
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-accent), #a020f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* -----------------------------
+   Responsive Adjustments
+------------------------------ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+}

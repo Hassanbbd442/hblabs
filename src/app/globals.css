@@ -1,26 +1,150 @@
-@import "tailwindcss";
+/* ──────────────────────────────────────────────
+   hbabalduLabs Global Styles
+   Root variables, resets, and core layout setup.
+   Future-ready — minimal yet scalable.
+────────────────────────────────────────────── */
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────
+   Root Theme Variables
+───────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #050510;
+  --bg-secondary: #0d0d1a;
+  --text-primary: #e6e6f0;
+  --text-secondary: #b0b0c0;
+  --accent-primary: #6c5ce7;
+  --accent-secondary: #00cec9;
+  --glow-color: rgba(108, 92, 231, 0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark Mode (auto switchable via prefers-color-scheme) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-primary: #010105;
+    --bg-secondary: #080814;
+    --text-primary: #f5f5fa;
+    --text-secondary: #b5b5c9;
+    --accent-primary: #8b7bff;
+    --accent-secondary: #09d9d2;
+    --glow-color: rgba(139, 123, 255, 0.4);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─────────────────────────────
+   Global Reset
+───────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Poppins', sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────
+   Base Layout & Utilities
+───────────────────────────── */
+main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: var(--accent-secondary);
+}
+
+/* ─────────────────────────────
+   Background Animation (gradient-motion)
+───────────────────────────── */
+.gradient-motion {
+  background: linear-gradient(-45deg,
+    var(--bg-primary),
+    var(--bg-secondary),
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─────────────────────────────
+   Fade & Motion Helpers
+───────────────────────────── */
+.fade-in {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────
+   Custom Scrollbar (Desktop)
+───────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* ─────────────────────────────
+   Responsive Enhancements
+───────────────────────────── */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+  .gradient-motion {
+    background-size: 300% 300%;
+  }
 }

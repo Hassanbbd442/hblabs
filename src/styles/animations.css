@@ -1,0 +1,153 @@
+/* ==========================================================
+   hbabalduLabs — Animation & Motion System
+   Subtle yet futuristic motion for text, logos, and gradients
+   ========================================================== */
+
+/* -----------------------------
+   Fade Animations
+------------------------------ */
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+/* -----------------------------
+   Glow Pulse Animations
+------------------------------ */
+
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 6px #00bfff, 0 0 12px #00bfff, 0 0 24px #0ff;
+  }
+  50% {
+    text-shadow: 0 0 16px #00bfff, 0 0 32px #0ff, 0 0 48px #a020f0;
+  }
+  100% {
+    text-shadow: 0 0 6px #00bfff, 0 0 12px #00bfff, 0 0 24px #0ff;
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* -----------------------------
+   Gradient Motion (Backgrounds)
+------------------------------ */
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-motion {
+  background: linear-gradient(
+    -45deg,
+    #00bfff,
+    #0ff,
+    #a020f0,
+    #00bfff
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 10s ease infinite;
+}
+
+/* -----------------------------
+   Logo Rotation / Idle Motion
+------------------------------ */
+
+@keyframes subtleRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.02);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.logo-float {
+  animation: subtleRotate 6s ease-in-out infinite;
+}
+
+/* -----------------------------
+   Loading Dots Animation
+------------------------------ */
+
+@keyframes dotFlashing {
+  0% {
+    opacity: 0.2;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.loading-dots span {
+  animation: dotFlashing 1.4s infinite ease-in-out alternate;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* -----------------------------
+   Fade Up for Sequential Elements
+------------------------------ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+/* -----------------------------
+   Utility Animation Classes
+------------------------------ */
+
+.delay-1s {
+  animation-delay: 1s !important;
+}
+
+.delay-2s {
+  animation-delay: 2s !important;
+}
+
+.delay-3s {
+  animation-delay: 3s !important;
+}
